@@ -48,13 +48,9 @@
                     <!-- HEADER -->
                     <div class="card-header bg-primary text-white text-center py-4">
 
-                        <h3 class="mb-1">
+                        <h3 class="mb-0">
                             Borang Permohonan Cuti Sekolah
                         </h3>
-
-                        <p class="mb-0">
-                            Sila lengkapkan semua maklumat
-                        </p>
 
                     </div>
 
@@ -73,11 +69,6 @@
                                 <?= e($notis[1]) ?>
                             </div>
                         <?php endif; ?>
-
-                        <!-- MAKLUMAT PELAJAR -->
-                        <h5 class="text-primary mb-3">
-                            Maklumat Pelajar
-                        </h5>
 
                         <!-- NAMA -->
                         <div class="mb-3">
@@ -176,13 +167,6 @@
 
                         </div>
 
-                        <hr>
-
-                        <!-- MAKLUMAT IBU BAPA -->
-                        <h5 class="text-primary mb-3">
-                            Maklumat Ibu Bapa / Penjaga
-                        </h5>
-
                         <!-- NAMA IBU BAPA -->
                         <div class="mb-3">
 
@@ -222,13 +206,6 @@
                             <?= err($errors,'telefon_ibu_bapa') ?>
 
                         </div>
-
-                        <hr>
-
-                        <!-- MAKLUMAT CUTI -->
-                        <h5 class="text-primary mb-3">
-                            Maklumat Permohonan Cuti
-                        </h5>
 
                         <!-- TARIKH MULA -->
                         <div class="mb-3">
@@ -274,10 +251,8 @@
                             Hantar Permohonan
                         </button>
 
-                        <hr>
-
                         <!-- PENERANGAN STORAN -->
-                        <div class="small text-muted">
+                        <div class="small text-muted mt-3">
 
                             <div>
                                 <strong>Session:</strong>
@@ -286,7 +261,7 @@
 
                             <div>
                                 <strong>Cookies:</strong>
-                                Data tamat selepas 30 saat.
+                                Data tamat selepas 5 minit.
                             </div>
 
                             <div>

@@ -8,7 +8,8 @@ session_set_cookie_params([
 
 session_start();
 
-define('TEMPOH_COOKIES', 30);
+// TEMPOH COOKIES: 5 MINIT
+define('TEMPOH_COOKIES', 300);
 
 // CLEAR SESSION
 if (isset($_GET['clear']) && $_GET['clear'] === 'session') {
@@ -45,7 +46,6 @@ $errors = [];
 
 // NAMA PELAJAR
 if ($data['nama'] === '') {
-
     $errors['nama'] = 'Nama pelajar wajib diisi';
 }
 
@@ -85,13 +85,11 @@ if ($data['umur'] === '') {
 
 // KELAS
 if ($data['kelas'] === '') {
-
     $errors['kelas'] = 'Kelas wajib diisi';
 }
 
 // NAMA IBU BAPA
 if ($data['nama_ibu_bapa'] === '') {
-
     $errors['nama_ibu_bapa'] = 'Nama ibu bapa / penjaga wajib diisi';
 }
 
@@ -151,7 +149,7 @@ if (!empty($errors)) {
 // 1. SIMPAN SESSION
 $_SESSION['data'] = $data;
 
-// 2. SIMPAN COOKIES
+// 2. SIMPAN COOKIES (5 MINIT)
 setcookie(
     'data',
     json_encode($data),
@@ -243,7 +241,6 @@ try {
     foreach ($columns as $column => $sql) {
 
         if (!in_array($column, $existingColumns, true)) {
-
             $pdo->exec($sql);
         }
     }
@@ -299,10 +296,8 @@ try {
 
         // PADAM REKOD LAIN JIKA ADA
         $delete = $pdo->prepare("
-
             DELETE FROM permohonan
             WHERE id != :id
-
         ");
 
         $delete->execute([
