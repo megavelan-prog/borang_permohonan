@@ -1,6 +1,10 @@
 
 <?php
-session_set_cookie_params(['lifetime' => 0, 'path' => '/']);
+session_set_cookie_params([
+    'lifetime' => 0,
+    'path' => '/'
+]);
+
 session_start();
 
 // Ambil mesej dan ralat
@@ -12,22 +16,28 @@ unset($_SESSION['errors'], $_SESSION['old'], $_SESSION['flash']);
 
 // Escape output
 function e($v) {
-    return htmlspecialchars((string)($v ?? ''), ENT_QUOTES, 'UTF-8');
+    return htmlspecialchars(
+        (string)($v ?? ''),
+        ENT_QUOTES,
+        'UTF-8'
+    );
 }
 
-// ---------- SESSION ----------
+// SESSION
 function dariSession() {
     return $_SESSION['data'] ?? [];
 }
 
-// ---------- COOKIES ----------
+// COOKIES
 function dariCookies() {
-    return isset($_COOKIE['data'])
-        ? (json_decode($_COOKIE['data'], true) ?: [])
-        : [];
+    if (!isset($_COOKIE['data'])) {
+        return [];
+    }
+
+    return json_decode($_COOKIE['data'], true) ?: [];
 }
 
-// ---------- MYSQL ----------
+// MYSQL
 function dariMysql() {
     try {
         $pdo = new PDO(
@@ -36,12 +46,15 @@ function dariMysql() {
             ""
         );
 
-        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        $pdo->setAttribute(
+            PDO::ATTR_ERRMODE,
+            PDO::ERRMODE_EXCEPTION
+        );
 
         return $pdo->query("
             SELECT nama, telefon, emel, umur, kelas,
-                   tarikh_mula, tarikh_akhir,
-                   nama_ibu_bapa, telefon_ibu_bapa
+                   nama_ibu_bapa, telefon_ibu_bapa,
+                   tarikh_mula, tarikh_akhir
             FROM permohonan
             ORDER BY id DESC
             LIMIT 1
@@ -52,7 +65,7 @@ function dariMysql() {
     }
 }
 
-// ---------- PILIH STORAN ----------
+// PILIH STORAN
 $papar = $_GET['papar'] ?? '';
 $prefill = [];
 $notis = '';
@@ -67,9 +80,11 @@ if (isset($nama_papar[$papar])) {
 
     if ($papar === 'session') {
         $prefill = dariSession();
+
     } elseif ($papar === 'cookies') {
         $prefill = dariCookies();
-    } else {
+
+    } elseif ($papar === 'mysql') {
         $prefill = dariMysql();
     }
 
@@ -81,20 +96,24 @@ if (isset($nama_papar[$papar])) {
     $prefill = dariSession() ?: dariCookies();
 }
 
-// ---------- PAPAR NILAI ----------
+// PAPAR NILAI
 function nilai($old, $prefill, $k) {
     return e($old[$k] ?? $prefill[$k] ?? '');
 }
 
-// ---------- PAPAR RALAT ----------
+// PAPAR RALAT
 function err($errors, $k) {
     return isset($errors[$k])
-        ? '<div class="invalid-feedback d-block">' . e($errors[$k]) . '</div>'
+        ? '<div class="invalid-feedback d-block">'
+            . e($errors[$k]) .
+          '</div>'
         : '';
 }
 
+// CLASS VALIDASI
 function cls($errors, $k) {
     return isset($errors[$k]) ? ' is-invalid' : '';
 }
-require 'borang.view.php';
 
+// PAPAR BORANG
+require 'borang.view.php';
