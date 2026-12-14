@@ -1,5 +1,6 @@
 
 <?php
+
 session_set_cookie_params([
     'lifetime' => 0,
     'path' => '/'
@@ -30,6 +31,7 @@ function dariSession() {
 
 // COOKIES
 function dariCookies() {
+
     if (!isset($_COOKIE['data'])) {
         return [];
     }
@@ -39,7 +41,9 @@ function dariCookies() {
 
 // MYSQL
 function dariMysql() {
+
     try {
+
         $pdo = new PDO(
             "mysql:host=localhost;dbname=permohonan_db;charset=utf8mb4",
             "root",
@@ -56,17 +60,19 @@ function dariMysql() {
                    nama_ibu_bapa, telefon_ibu_bapa,
                    tarikh_mula, tarikh_akhir
             FROM permohonan
-            ORDER BY id DESC
+            ORDER BY id ASC
             LIMIT 1
         ")->fetch(PDO::FETCH_ASSOC) ?: [];
 
-    } catch (PDOException $e) {
+    } catch (PDOException $ex) {
+
         return [];
     }
 }
 
 // PILIH STORAN
 $papar = $_GET['papar'] ?? '';
+
 $prefill = [];
 $notis = '';
 
@@ -93,16 +99,19 @@ if (isset($nama_papar[$papar])) {
         : ['warning', 'Tiada data dalam ' . $nama_papar[$papar]];
 
 } else {
+
     $prefill = dariSession() ?: dariCookies();
 }
 
 // PAPAR NILAI
 function nilai($old, $prefill, $k) {
+
     return e($old[$k] ?? $prefill[$k] ?? '');
 }
 
 // PAPAR RALAT
 function err($errors, $k) {
+
     return isset($errors[$k])
         ? '<div class="invalid-feedback d-block">'
             . e($errors[$k]) .
@@ -112,8 +121,12 @@ function err($errors, $k) {
 
 // CLASS VALIDASI
 function cls($errors, $k) {
-    return isset($errors[$k]) ? ' is-invalid' : '';
+
+    return isset($errors[$k])
+        ? ' is-invalid'
+        : '';
 }
 
 // PAPAR BORANG
 require 'borang.view.php';
+

@@ -291,7 +291,7 @@
 
                             <div>
                                 <strong>MySQL:</strong>
-                                Data disimpan secara kekal.
+                                Data disimpan secara kekal. Rekod sedia ada akan dikemas kini.
                             </div>
 
                         </div>
