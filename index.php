@@ -8,14 +8,14 @@ session_set_cookie_params([
 
 session_start();
 
-// Ambil mesej dan ralat
+// AMBIL MESEJ DAN RALAT
 $errors = $_SESSION['errors'] ?? [];
 $old = $_SESSION['old'] ?? [];
 $flash = $_SESSION['flash'] ?? '';
 
 unset($_SESSION['errors'], $_SESSION['old'], $_SESSION['flash']);
 
-// Escape output
+// ESCAPE OUTPUT
 function e($v) {
     return htmlspecialchars(
         (string)($v ?? ''),

@@ -11,6 +11,7 @@
     <!-- BOOTSTRAP 5.3.3 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
           rel="stylesheet">
+
 </head>
 
 <body class="bg-light">
@@ -18,6 +19,7 @@
 <div class="container py-5">
 
     <div class="row justify-content-center">
+
         <div class="col-12 col-md-9 col-lg-7">
 
             <!-- BUTANG STORAN -->
@@ -48,9 +50,13 @@
                     <!-- HEADER -->
                     <div class="card-header bg-primary text-white text-center py-4">
 
-                        <h3 class="mb-0">
+                        <h3 class="mb-2">
                             Borang Permohonan Cuti Sekolah
                         </h3>
+
+                        <p class="mb-0">
+                            Sila lengkapkan semua maklumat
+                        </p>
 
                     </div>
 
@@ -58,17 +64,28 @@
 
                         <!-- MESEJ BERJAYA -->
                         <?php if ($flash): ?>
+
                             <div class="alert alert-success">
                                 <?= e($flash) ?>
                             </div>
+
                         <?php endif; ?>
 
                         <!-- NOTIS STORAN -->
                         <?php if ($notis): ?>
+
                             <div class="alert alert-<?= e($notis[0]) ?>">
                                 <?= e($notis[1]) ?>
                             </div>
+
                         <?php endif; ?>
+
+                        <!-- SEKSYEN 1: MAKLUMAT PELAJAR -->
+                        <h5 class="text-primary mb-3">
+                            1. Maklumat Pelajar
+                        </h5>
+
+                        <hr>
 
                         <!-- NAMA -->
                         <div class="mb-3">
@@ -167,6 +184,14 @@
 
                         </div>
 
+
+                        <!-- SEKSYEN 2: MAKLUMAT IBU BAPA -->
+                        <h5 class="text-primary mt-4 mb-3">
+                            2. Maklumat Ibu Bapa / Penjaga
+                        </h5>
+
+                        <hr>
+
                         <!-- NAMA IBU BAPA -->
                         <div class="mb-3">
 
@@ -207,6 +232,14 @@
 
                         </div>
 
+
+                        <!-- SEKSYEN 3: TEMPOH CUTI -->
+                        <h5 class="text-primary mt-4 mb-3">
+                            3. Maklumat Permohonan Cuti
+                        </h5>
+
+                        <hr>
+
                         <!-- TARIKH MULA -->
                         <div class="mb-3">
 
@@ -245,21 +278,30 @@
 
                         </div>
 
+
                         <!-- BUTANG HANTAR -->
                         <button type="submit"
                                 class="btn btn-primary w-100 mt-3">
+
                             Hantar Permohonan
+
                         </button>
 
                         <!-- PENERANGAN STORAN -->
-                        <div class="small text-muted mt-3">
+                        <hr class="mt-4">
 
-                            <div>
+                        <h6 class="text-primary">
+                            Penerangan Kaedah Penyimpanan Data
+                        </h6>
+
+                        <div class="small text-muted">
+
+                            <div class="mb-1">
                                 <strong>Session:</strong>
                                 Data tamat selepas sesi browser berakhir.
                             </div>
 
-                            <div>
+                            <div class="mb-1">
                                 <strong>Cookies:</strong>
                                 Data tamat selepas 5 minit.
                             </div>
@@ -272,11 +314,13 @@
                         </div>
 
                     </div>
+
                 </div>
 
             </form>
 
         </div>
+
     </div>
 
 </div>
