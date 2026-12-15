@@ -11,7 +11,6 @@
     <!-- BOOTSTRAP 5.3.3 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
           rel="stylesheet">
-
 </head>
 
 <body class="bg-light">
@@ -43,7 +42,7 @@
             </form>
 
             <!-- BORANG PERMOHONAN -->
-            <form action="proses.php" method="post">
+            <form action="proses.php" method="post" novalidate>
 
                 <div class="card shadow border-0">
 
@@ -79,13 +78,6 @@
                             </div>
 
                         <?php endif; ?>
-
-                        <!-- SEKSYEN 1: MAKLUMAT PELAJAR -->
-                        <h5 class="text-primary mb-3">
-                            1. Maklumat Pelajar
-                        </h5>
-
-                        <hr>
 
                         <!-- NAMA -->
                         <div class="mb-3">
@@ -184,14 +176,6 @@
 
                         </div>
 
-
-                        <!-- SEKSYEN 2: MAKLUMAT IBU BAPA -->
-                        <h5 class="text-primary mt-4 mb-3">
-                            2. Maklumat Ibu Bapa / Penjaga
-                        </h5>
-
-                        <hr>
-
                         <!-- NAMA IBU BAPA -->
                         <div class="mb-3">
 
@@ -232,14 +216,6 @@
 
                         </div>
 
-
-                        <!-- SEKSYEN 3: TEMPOH CUTI -->
-                        <h5 class="text-primary mt-4 mb-3">
-                            3. Maklumat Permohonan Cuti
-                        </h5>
-
-                        <hr>
-
                         <!-- TARIKH MULA -->
                         <div class="mb-3">
 
@@ -278,40 +254,11 @@
 
                         </div>
 
-
                         <!-- BUTANG HANTAR -->
                         <button type="submit"
                                 class="btn btn-primary w-100 mt-3">
-
                             Hantar Permohonan
-
                         </button>
-
-                        <!-- PENERANGAN STORAN -->
-                        <hr class="mt-4">
-
-                        <h6 class="text-primary">
-                            Penerangan Kaedah Penyimpanan Data
-                        </h6>
-
-                        <div class="small text-muted">
-
-                            <div class="mb-1">
-                                <strong>Session:</strong>
-                                Data tamat selepas sesi browser berakhir.
-                            </div>
-
-                            <div class="mb-1">
-                                <strong>Cookies:</strong>
-                                Data tamat selepas 5 minit.
-                            </div>
-
-                            <div>
-                                <strong>MySQL:</strong>
-                                Data disimpan secara kekal. Rekod sedia ada akan dikemas kini.
-                            </div>
-
-                        </div>
 
                     </div>
 

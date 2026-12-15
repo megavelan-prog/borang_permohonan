@@ -16,6 +16,7 @@ if (isset($_GET['clear']) && $_GET['clear'] === 'session') {
 
     unset($_SESSION['data']);
 
+    header("Location: index.php");
     exit;
 }
 
