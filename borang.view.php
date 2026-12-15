@@ -49,13 +49,9 @@
                     <!-- HEADER -->
                     <div class="card-header bg-primary text-white text-center py-4">
 
-                        <h3 class="mb-2">
+                        <h3 class="mb-0">
                             Borang Permohonan Cuti Sekolah
                         </h3>
-
-                        <p class="mb-0">
-                            Sila lengkapkan semua maklumat
-                        </p>
 
                     </div>
 
@@ -91,8 +87,7 @@
                                    name="nama"
                                    class="form-control<?= cls($errors,'nama') ?>"
                                    value="<?= nilai($old,$prefill,'nama') ?>"
-                                   placeholder="Masukkan nama penuh"
-                                   required>
+                                   placeholder="Masukkan nama penuh">
 
                             <?= err($errors,'nama') ?>
 
@@ -110,8 +105,7 @@
                                    name="telefon"
                                    class="form-control<?= cls($errors,'telefon') ?>"
                                    value="<?= nilai($old,$prefill,'telefon') ?>"
-                                   placeholder="Contoh: 012-3456789"
-                                   required>
+                                   placeholder="Contoh: 012-3456789">
 
                             <?= err($errors,'telefon') ?>
 
@@ -129,8 +123,7 @@
                                    name="emel"
                                    class="form-control<?= cls($errors,'emel') ?>"
                                    value="<?= nilai($old,$prefill,'emel') ?>"
-                                   placeholder="Contoh: pelajar@gmail.com"
-                                   required>
+                                   placeholder="Contoh: pelajar@gmail.com">
 
                             <?= err($errors,'emel') ?>
 
@@ -150,8 +143,7 @@
                                    value="<?= nilai($old,$prefill,'umur') ?>"
                                    placeholder="Masukkan umur"
                                    min="1"
-                                   max="100"
-                                   required>
+                                   max="100">
 
                             <?= err($errors,'umur') ?>
 
@@ -169,8 +161,7 @@
                                    name="kelas"
                                    class="form-control<?= cls($errors,'kelas') ?>"
                                    value="<?= nilai($old,$prefill,'kelas') ?>"
-                                   placeholder="Contoh: 5 Bestari"
-                                   required>
+                                   placeholder="Contoh: 5 Bestari">
 
                             <?= err($errors,'kelas') ?>
 
@@ -189,8 +180,7 @@
                                    name="nama_ibu_bapa"
                                    class="form-control<?= cls($errors,'nama_ibu_bapa') ?>"
                                    value="<?= nilai($old,$prefill,'nama_ibu_bapa') ?>"
-                                   placeholder="Masukkan nama ibu bapa / penjaga"
-                                   required>
+                                   placeholder="Masukkan nama ibu bapa / penjaga">
 
                             <?= err($errors,'nama_ibu_bapa') ?>
 
@@ -209,8 +199,7 @@
                                    name="telefon_ibu_bapa"
                                    class="form-control<?= cls($errors,'telefon_ibu_bapa') ?>"
                                    value="<?= nilai($old,$prefill,'telefon_ibu_bapa') ?>"
-                                   placeholder="Contoh: 012-3456789"
-                                   required>
+                                   placeholder="Contoh: 012-3456789">
 
                             <?= err($errors,'telefon_ibu_bapa') ?>
 
@@ -228,8 +217,7 @@
                                    id="tarikh_mula"
                                    name="tarikh_mula"
                                    class="form-control<?= cls($errors,'tarikh_mula') ?>"
-                                   value="<?= nilai($old,$prefill,'tarikh_mula') ?>"
-                                   required>
+                                   value="<?= nilai($old,$prefill,'tarikh_mula') ?>">
 
                             <?= err($errors,'tarikh_mula') ?>
 
@@ -247,8 +235,7 @@
                                    id="tarikh_akhir"
                                    name="tarikh_akhir"
                                    class="form-control<?= cls($errors,'tarikh_akhir') ?>"
-                                   value="<?= nilai($old,$prefill,'tarikh_akhir') ?>"
-                                   required>
+                                   value="<?= nilai($old,$prefill,'tarikh_akhir') ?>">
 
                             <?= err($errors,'tarikh_akhir') ?>
 
